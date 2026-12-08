@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/schema/ebird-observation.schema.json",
+  "title": "EbirdObservation",
+  "description": "The eBird API 2.0 observation fields both cores read. eBird omits howMany when a species was marked present without a count. eBird sends more fields; they are allowed and ignored.",
+  "type": "object",
+  "properties": {
+    "speciesCode": { "type": "string", "minLength": 1 },
+    "comName": { "type": "string" },
+    "sciName": { "type": "string" },
+    "locId": { "type": "string", "minLength": 1 },
+    "locName": { "type": "string" },
+    "obsDt": { "type": "string" },
+    "howMany": { "type": "integer", "minimum": 0 },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+    "subId": { "type": "string", "minLength": 1 },
+    "obsValid": { "type": "boolean" }
+  },
+  "required": ["speciesCode", "comName", "sciName", "locId", "locName", "obsDt", "lat", "lng", "subId"]
+}

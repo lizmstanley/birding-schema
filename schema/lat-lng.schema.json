@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/schema/lat-lng.schema.json",
+  "title": "LatLng",
+  "description": "A point in decimal degrees (WGS 84).",
+  "type": "object",
+  "properties": {
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+  },
+  "required": ["lat", "lng"],
+  "additionalProperties": false
+}

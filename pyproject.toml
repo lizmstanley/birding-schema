@@ -1,0 +1,44 @@
+[project]
+name = "birding-schema"
+version = "0.1.0"
+description = "Shared JSON Schema and test cases for birding shapes, with generated TypeScript and Python types"
+readme = "README.md"
+license = "GPL-2.0-or-later OR PolyForm-Noncommercial-1.0.0"
+# QBird runs on the Python QGIS bundles; Ubuntu 22.04 builds ship 3.10.
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "datamodel-code-generator",
+  "jsonschema",
+  "mypy",
+  "pytest",
+  "ruff",
+  "shapely>=2.1.2",
+  "shellcheck-py",
+  "types-jsonschema",
+  "types-shapely>=2.1.0.20261030",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DTZ", "S", "T20", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["tests", "generated/python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

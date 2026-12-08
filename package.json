@@ -1,0 +1,28 @@
+{
+  "name": "@lizmstanley/birding-schema",
+  "version": "0.1.0",
+  "description": "Shared JSON Schema and test cases for birding shapes, with generated TypeScript and Python types",
+  "license": "(GPL-2.0-or-later OR PolyForm-Noncommercial-1.0.0)",
+  "repository": "github:lizmstanley/birding-schema",
+  "type": "module",
+  "files": [
+    "schema",
+    "cases",
+    "generated/typescript"
+  ],
+  "exports": {
+    "./types": "./generated/typescript/index.ts",
+    "./cases/*": "./cases/*",
+    "./schema/*": "./schema/*"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^7.0.2"
+  }
+}
