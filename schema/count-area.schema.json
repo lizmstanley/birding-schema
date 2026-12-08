@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/schema/count-area.schema.json",
+  "title": "CountArea",
+  "description": "One area of a count circle that a team covers.",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "boundary": {
+      "description": "GeoJSON (RFC 7946) polygon or multipolygon, positions as [lng, lat].",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Polygon"
+        },
+        {
+          "$ref": "#/$defs/MultiPolygon"
+        }
+      ]
+    }
+  },
+  "required": [
+    "code",
+    "boundary"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Position": {
+      "description": "[lng, lat] in decimal degrees.",
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "LinearRing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "minItems": 4
+    },
+    "Polygon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LinearRing"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    },
+    "MultiPolygon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "MultiPolygon"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LinearRing"
+            },
+            "minItems": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

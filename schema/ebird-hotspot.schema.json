@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/schema/ebird-hotspot.schema.json",
+  "title": "EbirdHotspot",
+  "description": "The eBird API 2.0 hotspot fields both cores read. eBird sends more fields; they are allowed and ignored.",
+  "type": "object",
+  "properties": {
+    "locId": { "type": "string", "minLength": 1 },
+    "locName": { "type": "string" },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+    "numSpeciesAllTime": { "type": "integer", "minimum": 0 },
+    "latestObsDt": { "type": "string" }
+  },
+  "required": ["locId", "locName", "lat", "lng"]
+}

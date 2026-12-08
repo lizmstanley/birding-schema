@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lizmstanley/birding-schema/schema/count-circle.schema.json",
+  "title": "CountCircle",
+  "description": "A Christmas Bird Count circle. Every count circle is 15 miles across, so its center defines it.",
+  "type": "object",
+  "properties": {
+    "center": { "$ref": "lat-lng.schema.json" }
+  },
+  "required": ["center"],
+  "additionalProperties": false
+}
